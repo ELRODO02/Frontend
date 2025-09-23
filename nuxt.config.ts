@@ -1,4 +1,3 @@
-// nuxt.config.ts
 export default defineNuxtConfig({
   typescript: {
     strict: true,
@@ -7,7 +6,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: {
-        'data-theme': 'bi-corporate' // Tema DaisyUI por defecto
+        'data-theme': 'bi-corporate'
       },
       title: 'Auth UI'
     }
@@ -24,5 +23,6 @@ export default defineNuxtConfig({
     { path: '~/components/icons', extensions: ['vue'] },
     { path: '~/components/forms', extensions: ['vue'] }
   ],
-  devtools: { enabled: true }
-})
+  devtools: { enabled: true },
+  modules: ['@pinia/nuxt']
+});
