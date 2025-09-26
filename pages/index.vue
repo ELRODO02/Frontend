@@ -1,5 +1,5 @@
 <template>
-  <BaseCard width="max-w-md" customClass="shadow-xl">
+  <BaseCard width="min-w-[500px]" customClass="shadow-xl">
     <div class="flex items-center gap-2 mb-4">
       <IconUser class="w-6 h-6" />
       <h1 class="text-2xl font-semibold text-neutral">Iniciar Sesión</h1>
