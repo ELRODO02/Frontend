@@ -20,14 +20,16 @@
       <BaseInput label="Usuario" v-model="form.usuario" required />
       <BaseInput label="Contraseña" type="password" v-model="form.password" required />
     </div>
-    <BaseButton type="submit" class="mt-2">Registrarse</BaseButton>
+    <BaseButton type="submit" @click="onSubmit" class="mt-2">Registrarse</BaseButton>
   </form>
 </template>
 
 <script setup lang="ts">
   import { reactive, ref } from 'vue';
   import type { Empleado } from '~/types/empleado';
-
+  import { useAuthStore } from '@/stores/auth';
+  
+  const auth = useAuthStore();
   const form = reactive<Empleado>({
     nombre: '',
     apaterno: '',
@@ -38,14 +40,18 @@
     estado: '',
     email: '',
     usuario: '',
-    password: '',
-    rol: 'empleado'
+    password: ''
   });
-
-  const success = ref(false);
-
+  
   async function onSubmit(e: Event) {
-    e.preventDefault();
-    console.log('@@@ Metodo Submit => ', form);
+e.preventDefault();
+    try {
+      await auth.register(form);
+      navigateTo('/');
+    } catch (error) {
+      console.error('@@@ error => register', error);
+    }
+
   }
+
 </script>
